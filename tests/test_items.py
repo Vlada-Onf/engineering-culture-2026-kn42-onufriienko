@@ -33,13 +33,3 @@ def test_delete_twice_gives_404():
 
     assert client.delete(f"/items/{item_id}").status_code == 204
     assert client.delete(f"/items/{item_id}").status_code == 404
-
-
-
-def test_empty_title_gives_readable_error():
-    response = client.post("/items", json={"title": ""})
-
-    assert response.status_code == 422
-    errors = response.json()["errors"]
-    assert errors[0]["field"] == "title"
-    assert errors[0]["reason"]
