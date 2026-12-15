@@ -41,7 +41,7 @@ def test_single_item_costs_its_price():
 
 
 def test_nine_items_do_not_get_the_bulk_discount():
-    assert total(one(10, 9)) == 91
+    assert total(one(10, 9)) == 90
 
 
 def test_ten_items_get_the_bulk_discount():
