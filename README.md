@@ -1,3 +1,5 @@
+[![CI](https://github.com/Vlada-Onf/engineering-culture-2026-kn42-onufriienko/actions/workflows/ci.yml/badge.svg)](https://github.com/Vlada-Onf/engineering-culture-2026-kn42-onufriienko/actions/workflows/ci.yml)
+
 # Бюро знахідок
 
 Невеликий веб-сервіс для обліку загублених і знайдених речей. Той, хто знайшов
