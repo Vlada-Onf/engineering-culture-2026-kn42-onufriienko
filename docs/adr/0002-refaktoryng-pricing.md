@@ -1,6 +1,6 @@
 # ADR 0002: Рефакторинг legacy/pricing.py без зміни поведінки
 
-Статус: прийнято (PR #17)
+Статус: прийнято (https://github.com/Vlada-Onf/engineering-culture-2026-kn42-onufriienko/pull/17)
 
 ## Контекст
 У `pricing.py` були числа без назв і дубльовані блоки знижок, код було важко читати й змінювати.
