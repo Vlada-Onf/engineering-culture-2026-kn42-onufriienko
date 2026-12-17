@@ -50,6 +50,14 @@ curl http://127.0.0.1:8000/health
 
 У відповідь прийде `{"status":"ok","version":"0.1.0"}`.
 
+## Запуск з релізу
+
+```bash
+docker run --rm --platform linux/amd64 -p 8000:8000 ghcr.io/vlada-onf/engineering-culture-2026-kn42-onufriienko:v0.1.0
+```
+
+Образ зібраний під linux/amd64; на Mac з Apple Silicon прапорець `--platform` потрібен, на інших машинах нічого не змінює.
+
 ## Тести і лінтер
 
 ```bash
