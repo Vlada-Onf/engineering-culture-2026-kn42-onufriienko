@@ -53,7 +53,7 @@ curl http://127.0.0.1:8000/health
 ## Запуск з релізу
 
 ```bash
-docker run --rm --platform linux/amd64 -p 8000:8000 ghcr.io/vlada-onf/engineering-culture-2026-kn42-onufriienko:v0.1.0
+docker run --rm --platform linux/amd64 -p 8000:8000 -e APP_ENV=production ghcr.io/vlada-onf/engineering-culture-2026-kn42-onufriienko:v0.1.1
 ```
 
 Образ зібраний під linux/amd64; на Mac з Apple Silicon прапорець `--platform` потрібен, на інших машинах нічого не змінює.
@@ -114,11 +114,6 @@ Dockerfile          опис образу
 `.env` у git не потрапляє і потрапити не повинен. Секрети живуть у GitHub
 Secrets.
 
-## Що поки не зроблено
-
-Зараз `make build` не збирає образ: `Dockerfile` ще не завершений. Пайплайн
-перевірок запускає лише лінтер і тести. Дані зберігаються в пам'яті, тому після
-перезапуску сервісу записи зникають. Усі дані у проєкті вигадані.
 
 ## Правило про дані
 
