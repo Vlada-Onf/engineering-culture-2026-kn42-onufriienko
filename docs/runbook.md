@@ -33,6 +33,24 @@ docker ps --filter name=lost-found
 
 Очікувано: рядок з `lost-found` і статусом `Up`.
 
+Стан сервісу і лічильники з моменту старту (обнуляються при перезапуску):
+
+```bash
+curl http://127.0.0.1:8000/metrics
+```
+
+Очікувано: `requests_total`, `errors_total` (тільки 5xx), `status_codes`,
+`duration_ms_p95`.
+
+Перевірка кодом виходу, для скриптів і нічних перевірок:
+
+```bash
+python3 tools/healthcheck.py http://127.0.0.1:8000
+echo $?
+```
+
+Очікувано: `0`, поки сервіс живий; `1`, якщо `/health` не відповів 200 за 3 секунди.
+
 ## Де логи
 
 Сервіс пише логи в stdout, у файл нічого не пишеться.
@@ -42,6 +60,19 @@ docker logs --tail 50 lost-found
 ```
 
 Локально логи йдуть у той термінал, де запущений `make run`.
+
+Кожен запит пише один рядок JSON у stdout: `ts` (UTC), `level`, `event`,
+`request_id`, `method`, `path`, `status`, `duration_ms`. Рівень `warning`
+означає 4xx, `error` означає 5xx. `request_id` повертається клієнту в
+заголовку `X-Request-ID`, за ним шукається конкретний запит.
+
+Локально зручно писати лог у файл і шукати в ньому:
+
+```bash
+make run > service.log 2>&1
+grep '"level": "error"' service.log
+grep '"request_id": "372cb86d"' service.log
+```
 
 ## Як відкотити реліз
 
