@@ -2,7 +2,7 @@
 
 ## Статус
 
-Accepted, 19.12.2026, https://github.com/Vlada-Onf/engineering-culture-2026-kn42-onufriienko/pull/XX
+Accepted, 19.12.2026, https://github.com/Vlada-Onf/engineering-culture-2026-kn42-onufriienko/pull/31
 
 ## Контекст
 
