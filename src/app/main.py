@@ -6,6 +6,7 @@ from app import __version__
 from app.config import settings
 from app.models import Item, ItemCreate, ItemStatus
 from app.observability import log_event, setup
+from app.reports import router as reports_router
 from app.storage import storage
 from app.summary import router as summary_router
 
@@ -14,6 +15,7 @@ app = FastAPI(title=settings.app_name, version=__version__, lifespan=settings.li
 setup(app)
 log_event("service.start", app_name=settings.app_name, app_env=settings.app_env)
 app.include_router(summary_router)
+app.include_router(reports_router)
 
 
 @app.get("/health")
