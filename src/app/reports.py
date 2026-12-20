@@ -6,7 +6,7 @@ import os
 from abc import ABC, abstractmethod
 from collections import Counter
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, HTTPException, Response
 
 from app.models import Item
 from app.storage import storage
@@ -60,6 +60,8 @@ def summary() -> dict[str, int]:
 @router.get("/export.csv")
 def export_csv(filename: str = "items.csv") -> Response:
     """Віддає CSV і лишає копію у теці експорту."""
+    if filename != os.path.basename(filename) or filename in {"", ".", ".."}:
+        raise HTTPException(status_code=400, detail="Некоректне ім'я файла")
     content = ReportFormatterFactory.create("csv").render(storage.list_all())
     os.makedirs(EXPORT_DIR, exist_ok=True)
     with open(os.path.join(EXPORT_DIR, filename), "w", encoding="utf-8", newline="") as handle:
